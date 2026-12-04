@@ -1,0 +1,40 @@
+==============================================================================
+ LINUX LOG ANALYZER - DETECTION REPORT
+==============================================================================
+ Alerts: CRITICAL=1  HIGH=4  MEDIUM=4  LOW=2
+------------------------------------------------------------------------------
+[CRITICAL] Successful Login After Brute Force  |  192.168.56.101  |  MITRE T1078
+           2026-12-04 10:20:29 -> 2026-12-04 10:20:29  |  events: 1
+           'testuser' logged in after 42 failed attempts - possible compromised account
+[HIGH    ] SSH Brute Force  |  192.168.56.101  |  MITRE T1110.001
+           2026-12-04 10:20:00 -> 2026-12-04 10:20:29  |  events: 42
+           42 failed logins within 60s; usernames tried: testuser
+[HIGH    ] SQL Injection  |  192.168.56.101  |  MITRE T1190
+           2026-12-04 10:25:00 -> 2026-12-04 10:25:30  |  events: 16
+           OWASP A03 Injection; 9 of 16 got HTTP 2xx; e.g. /products.php?id=12' OR '1'='1
+[HIGH    ] SSH Brute Force  |  203.0.113.45  |  MITRE T1110.001
+           2026-12-04 10:35:00 -> 2026-12-04 10:35:33  |  events: 18
+           18 failed logins within 60s; usernames tried: admin, guest, oracle, pi, root ...
+[HIGH    ] Command Injection  |  192.168.56.101  |  MITRE T1190
+           2026-12-04 10:48:00 -> 2026-12-04 10:48:05  |  events: 2
+           OWASP A03 Injection; 2 of 2 got HTTP 2xx; e.g. /ping.php?host=127.0.0.1;cat /etc/passwd
+[MEDIUM  ] Port Scan  |  192.168.56.101  |  MITRE T1046
+           2026-12-04 10:15:00 -> 2026-12-04 10:15:04  |  events: 120
+           120 different ports probed within 60s (120 ports in total)
+[MEDIUM  ] Cross-Site Scripting (XSS)  |  198.51.100.23  |  MITRE T1190
+           2026-12-04 10:40:00 -> 2026-12-04 10:40:20  |  events: 8
+           OWASP A03 Injection; 4 of 8 got HTTP 2xx; e.g. /search.php?q=<script>alert(document.cookie)</script>
+[MEDIUM  ] Path Traversal / Sensitive File Access  |  198.51.100.23  |  MITRE T1190
+           2026-12-04 10:40:01 -> 2026-12-04 10:40:19  |  events: 4
+           OWASP A01 Broken Access Control; 1 of 4 got HTTP 2xx; e.g. /index.php?page=../../../../etc/passwd
+[MEDIUM  ] Path Traversal / Sensitive File Access  |  192.168.56.101  |  MITRE T1190
+           2026-12-04 10:48:00 -> 2026-12-04 10:48:00  |  events: 1
+           OWASP A01 Broken Access Control; 1 of 1 got HTTP 2xx; e.g. /ping.php?host=127.0.0.1;cat /etc/passwd
+[LOW     ] Vulnerability Scanner Detected  |  192.168.56.101  |  MITRE T1595.002
+           2026-12-04 10:25:00 -> 2026-12-04 10:25:30  |  events: 16
+           User-Agent contains 'sqlmap'
+[LOW     ] Vulnerability Scanner Detected  |  198.51.100.23  |  MITRE T1595.002
+           2026-12-04 10:40:00 -> 2026-12-04 10:40:23  |  events: 24
+           User-Agent contains 'nikto'
+------------------------------------------------------------------------------
+ Top source IPs: 192.168.56.101 (7), 198.51.100.23 (3), 203.0.113.45 (1)
